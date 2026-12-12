@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper Trail — Digital Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ============ LIBRARY ============ -->
+  <section id="library" class="view">
+    <header class="lib-header">
+      <div>
+        <h1>Paper Trail</h1>
+        <p class="sub">your little shelf of scrapbooks</p>
+      </div>
+      <button class="btn primary" id="newBookBtn">+ New scrapbook</button>
+    </header>
+    <div id="shelf" class="shelf"></div>
+    <p id="emptyShelf" class="empty hidden">No scrapbooks yet — start one and fill it with memories ✿</p>
+  </section>
+
+  <!-- ============ EDITOR ============ -->
+  <section id="editor" class="view hidden">
+    <header class="ed-header">
+      <button class="btn ghost" id="backBtn" title="Back to shelf">← Shelf</button>
+      <input id="bookTitle" class="book-title" maxlength="60" spellcheck="false" />
+      <div class="page-nav">
+        <button class="btn icon" id="prevPage" title="Previous page">‹</button>
+        <span id="pageLabel">Page 1 / 1</span>
+        <button class="btn icon" id="nextPage" title="Next page">›</button>
+        <button class="btn ghost" id="addPage" title="Add page after this one">+ Page</button>
+        <button class="btn ghost danger" id="delPage" title="Delete this page">Delete page</button>
+      </div>
+    </header>
+
+    <div class="ed-body">
+      <!-- left tools -->
+      <aside class="panel tools">
+        <h3>Add</h3>
+        <label class="btn primary block">
+          📷 Upload photos
+          <input type="file" id="photoInput" accept="image/*" multiple hidden />
+        </label>
+        <button class="btn block" id="addText">✎ Text note</button>
+        <p class="hint">Tip: you can also drag image files straight onto the page.</p>
+
+        <h3>Stickers</h3>
+        <div id="stickers" class="stickers"></div>
+
+        <h3>Page background</h3>
+        <div id="bgPresets" class="swatches"></div>
+        <div class="row">
+          <label class="color-pick" title="Solid color">
+            <input type="color" id="bgColor" value="#f6e7d7" />
+            <span>Color</span>
+          </label>
+          <label class="btn small">
+            🖼 Image
+            <input type="file" id="bgInput" accept="image/*" hidden />
+          </label>
+        </div>
+      </aside>
+
+      <!-- page -->
+      <main class="stage" id="stage">
+        <div class="page-wrap">
+          <div id="page" class="page"></div>
+        </div>
+      </main>
+
+      <!-- right inspector -->
+      <aside class="panel inspector" id="inspector">
+        <div id="inspEmpty" class="insp-empty">
+          <p>Click something on the page to edit it.</p>
+          <p class="hint">Drag to move · corner ◢ to resize · top ● to rotate · double-click text to edit · <kbd>Del</kbd> to remove</p>
+        </div>
+        <div id="inspBody" class="hidden">
+          <h3 id="inspKind">Photo</h3>
+          <div class="field" data-for="photo text">
+            <label for="itemTitle">Title</label>
+            <input id="itemTitle" maxlength="80" placeholder="Name this memory…" />
+          </div>
+          <div class="field" data-for="photo">
+            <label for="itemNote">Hover note</label>
+            <textarea id="itemNote" rows="3" placeholder="Shows when you hover the photo"></textarea>
+          </div>
+          <div class="field" data-for="photo">
+            <label>Frame</label>
+            <div id="frameOpts" class="frame-opts"></div>
+          </div>
+          <div class="field" data-for="text">
+            <label>Style</label>
+            <div id="textStyleOpts" class="frame-opts"></div>
+          </div>
+          <div class="field">
+            <label for="itemRot">Tilt <span id="rotVal">0°</span></label>
+            <input type="range" id="itemRot" min="-45" max="45" step="1" />
+          </div>
+          <div class="btn-grid">
+            <button class="btn small" id="toFront">Bring front</button>
+            <button class="btn small" id="toBack">Send back</button>
+            <button class="btn small" id="dupItem">Duplicate</button>
+            <label class="btn small" data-for="photo">Replace img
+              <input type="file" id="replaceInput" accept="image/*" hidden />
+            </label>
+          </div>
+          <button class="btn danger block" id="delItem">Remove</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- new scrapbook dialog -->
+  <dialog id="newDialog">
+    <form method="dialog" id="newForm">
+      <h2>New scrapbook</h2>
+      <label>Title
+        <input id="newTitle" required maxlength="60" placeholder="Summer 2026" />
+      </label>
+      <label>Starting paper</label>
+      <div id="newBgPresets" class="swatches"></div>
+      <menu>
+        <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn primary" value="ok">Create</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
+      <path d="M0.5,0.94 C0.2,0.72 0,0.54 0,0.3 C0,0.12 0.14,0.02 0.29,0.02 C0.39,0.02 0.46,0.07 0.5,0.15 C0.54,0.07 0.61,0.02 0.71,0.02 C0.86,0.02 1,0.12 1,0.3 C1,0.54 0.8,0.72 0.5,0.94 Z" />
+    </clipPath>
+  </svg>
+
+  <script src="app.js"></script>
+</body>
+</html>
